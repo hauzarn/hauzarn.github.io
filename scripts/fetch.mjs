@@ -27,6 +27,7 @@ if (!token) {
 
 const manifest = yaml.load(await readFile(path.join(ROOT, 'projects.yml'), 'utf8'));
 const result = {};
+const failed = [];
 
 for (const p of manifest.projects) {
   const res = await fetch(`https://api.github.com/repos/${p.repo}`, {
@@ -40,7 +41,8 @@ for (const p of manifest.projects) {
   });
   if (!res.ok) {
     console.error(`fetch: ${p.repo} returned ${res.status} ${res.statusText}`);
-    process.exit(1);
+    failed.push(p.repo);
+    continue;
   }
   const r = await res.json();
   result[p.repo] = {
@@ -52,6 +54,11 @@ for (const p of manifest.projects) {
     pushed_at: r.pushed_at,
   };
   console.log(`fetch: ${p.repo} ok`);
+}
+
+if (failed.length) {
+  console.error(`fetch: ${failed.length} repo(s) failed. A 404 usually means the token cannot see that repo: add it to the token's repository list.`);
+  process.exit(1);
 }
 
 await mkdir(path.dirname(OUT), { recursive: true });
