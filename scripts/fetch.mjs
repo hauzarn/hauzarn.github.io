@@ -1,15 +1,17 @@
 // Pulls the latest details for every repo in the manifest from the GitHub API
 // and writes data/repos.json. Needs GITHUB_TOKEN with read access to the
-// private repos (contents: read, metadata: read).
+// private repos (contents: read, metadata: read). A 404 for a repo the token
+// cannot see keeps its committed metadata; other failed requests stop the build.
 //
 // Locally, with no token, it keeps the committed data/repos.json and exits
-// cleanly. In CI a missing token or any failed request fails the job, so the
-// deploy step never runs and the live site keeps its last good version.
+// cleanly. In CI a missing token or an uncached failed request stops the job,
+// so the deploy step never runs and the live site keeps its last good version.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { cachedRepoAfterNotFound } from './fetch-utils.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, 'data', 'repos.json');
@@ -26,6 +28,7 @@ if (!token) {
 }
 
 const manifest = yaml.load(await readFile(path.join(ROOT, 'projects.yml'), 'utf8'));
+const cachedRepos = JSON.parse(await readFile(OUT, 'utf8'));
 const result = {};
 const failed = [];
 
@@ -40,6 +43,12 @@ for (const p of manifest.projects) {
     signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) {
+    const cached = cachedRepoAfterNotFound(res, p.repo, cachedRepos);
+    if (cached) {
+      console.warn(`fetch: ${p.repo} returned 404 Not Found; using committed metadata`);
+      result[p.repo] = cached;
+      continue;
+    }
     console.error(`fetch: ${p.repo} returned ${res.status} ${res.statusText}`);
     failed.push(p.repo);
     continue;
@@ -57,7 +66,7 @@ for (const p of manifest.projects) {
 }
 
 if (failed.length) {
-  console.error(`fetch: ${failed.length} repo(s) failed. A 404 usually means the token cannot see that repo: add it to the token's repository list.`);
+  console.error(`fetch: ${failed.length} repo(s) failed without usable cached metadata. Check the API response and token access.`);
   process.exit(1);
 }
 
