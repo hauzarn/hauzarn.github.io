@@ -117,7 +117,7 @@ function frontPage() {
 <main>
   <section class="hero">
     <div class="hero-text">
-      <p class="eyebrow">A gallery of work, <span class="num">2024</span> to <span class="num">${new Date().getFullYear()}</span></p>
+      <p class="eyebrow">A gallery of work, 2024 to ${new Date().getFullYear()}</p>
       <h1>${esc(site.name)}</h1>
       <p class="truth">${esc(site.truth)}</p>
       <p class="intro">${esc(site.intro)}</p>

@@ -11,8 +11,6 @@ site:
     shows you how it was made.
   github: https://github.com/hauzarn
   links:
-    - label: Hauzarn Digital Transformation Advisory
-      url: https://hauzarn.cc
     - label: GitHub
       url: https://github.com/hauzarn
 
@@ -235,7 +233,7 @@ projects:
         text: Optional sign-in syncs progress across devices through Firebase.
         source: README.md
     links:
-      live: null
+      live: https://matric-fal-prep.web.app
       code: false
 
   - slug: grader
@@ -382,9 +380,8 @@ projects:
         text: The spine question is what actually makes a person, a team and a company faster in the age of AI.
         source: book-brief.md
     links:
-      live: null
+      live: https://bettermind-library.vercel.app
       code: false
-      hold: The live library is deliberately unlisted. Waiting for Mohau's go-ahead before linking it.
 
   - slug: debt-free
     repo: hauzarn/debt-free
