@@ -1,0 +1,67 @@
+{
+  "maturity-assessment": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-09-26T04:59:12Z"
+  },
+  "docqual-os": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-10-11T14:56:11Z"
+  },
+  "acareview": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-09-25T06:42:11Z"
+  },
+  "matricuready": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-09-24T10:18:48Z"
+  },
+  "grader": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-11-22T20:48:29Z"
+  },
+  "windows-basics": {
+    "private": false,
+    "url": "https://github.com/hauzarn/windows_basics_cheatsheet",
+    "pushed_at": "2026-07-12T17:00:29Z"
+  },
+  "ai-native-mind": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-08-03T16:10:22Z"
+  },
+  "debt-free": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-11-24T16:13:38Z"
+  },
+  "wealthquest": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-07-02T22:28:57Z"
+  },
+  "gainstracker": {
+    "private": true,
+    "url": null,
+    "pushed_at": "2026-07-13T20:35:08Z"
+  },
+  "gym-tracker": {
+    "private": false,
+    "url": "https://github.com/hauzarn/Gym_website_tracker",
+    "pushed_at": "2024-10-19T22:22:46Z"
+  },
+  "clinical-data": {
+    "private": false,
+    "url": "https://github.com/hauzarn/Clinical_data",
+    "pushed_at": "2025-02-13T23:23:12Z"
+  },
+  "eskom-inflation": {
+    "private": false,
+    "url": "https://github.com/hauzarn/Eskom-and-Inflation",
+    "pushed_at": "2024-02-24T12:42:47Z"
+  }
+}

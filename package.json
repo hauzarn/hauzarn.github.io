@@ -1,0 +1,19 @@
+{
+  "name": "hauzarn-portfolio",
+  "version": "1.0.0",
+  "description": "Mohau Ramasedi's portfolio, hung like a gallery",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8080 -d dist"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "gsap": "^3.15.1",
+    "js-yaml": "^5.5.0"
+  },
+  "private": true,
+  "type": "module"
+}
