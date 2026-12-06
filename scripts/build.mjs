@@ -29,6 +29,12 @@ const year = (iso) => new Date(iso).getUTCFullYear();
 const { site, rooms, projects } = manifest;
 const roomOf = Object.fromEntries(rooms.map((r) => [r.id, r]));
 
+if (!/^https:\/\/[^/]+/.test(site.url ?? '')) {
+  console.error('build: site.url in projects.yml must be the full https address of the site, nothing was built');
+  process.exit(1);
+}
+const SITE_URL = site.url.replace(/\/*$/, '/');
+
 function liveLink(p) {
   return p.links.live || null;
 }
@@ -45,7 +51,25 @@ function img(p, prefix, { sizes, eager = false, cls = '' } = {}) {
   return `<img class="${cls}" src="${esc(small)}" srcset="${esc(small)} 600w, ${esc(big)} 1200w" sizes="${sizes}" width="1200" height="1500" alt="${esc(p.artwork.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
-function head({ title, description, prefix, canonicalPath = '' }) {
+// Search engines and link previews need full addresses, not relative ones.
+const abs = (p = '') => SITE_URL + p;
+
+// canonicalPath is null for pages that should stay out of search results.
+// image is { path, width, height, alt }, relative to the site root.
+function head({ title, description, prefix, canonicalPath = '', image = null }) {
+  const url = canonicalPath === null ? null : abs(canonicalPath);
+  const seo = url
+    ? `<link rel="canonical" href="${esc(url)}">
+<meta property="og:url" content="${esc(url)}">`
+    : '<meta name="robots" content="noindex">';
+  const og = image
+    ? `<meta property="og:image" content="${esc(abs(image.path))}">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="${image.width}">
+<meta property="og:image:height" content="${image.height}">
+<meta property="og:image:alt" content="${esc(image.alt)}">
+<meta name="twitter:card" content="summary_large_image">`
+    : '';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -53,9 +77,12 @@ function head({ title, description, prefix, canonicalPath = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+${seo}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+${og}
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${prefix}assets/fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${prefix}assets/styles.css">
@@ -121,7 +148,8 @@ function roomSection(room) {
 
 function frontPage() {
   const nav = rooms.map((r) => `<li><a href="#room-${r.id}"><span>${esc(r.numeral)}</span> ${esc(r.title)}</a></li>`).join('');
-  return `${head({ title: `${site.name}, a gallery of work`, description: site.truth, prefix: '' })}
+  const image = { path: 'art/hero-portrait.webp', width: 1016, height: 1528, alt: `${site.name}, seated with an open laptop in front of a large red H` };
+  return `${head({ title: `${site.name}, a gallery of work`, description: site.truth, prefix: '', canonicalPath: '', image })}
 <body class="front">
 <a class="skip" href="#rooms">Skip to the gallery</a>
 <header class="site-head">
@@ -168,7 +196,8 @@ function exhibitPage(p, i) {
   if (code) linkItems.push(`<a class="btn ghost" href="${esc(code)}">View the code on GitHub</a>`);
   const privateNote = info.private ? '<p class="private">The code lives in a private repository.</p>' : '';
 
-  return `${head({ title: `${p.title}, ${site.name}`, description: p.ladder.benefit_of_benefit.text, prefix })}
+  const image = { path: p.artwork.file, width: 1200, height: 1500, alt: p.artwork.alt };
+  return `${head({ title: `${p.title}, ${site.name}`, description: p.ladder.benefit_of_benefit.text, prefix, canonicalPath: `exhibits/${p.slug}/`, image })}
 <body class="exhibit">
 <a class="skip" href="#content">Skip to the exhibit</a>
 <header class="site-head">
@@ -211,7 +240,7 @@ ${footer(prefix)}
 }
 
 function notFound() {
-  return `${head({ title: `Not found, ${site.name}`, description: site.truth, prefix: '/' })}
+  return `${head({ title: `Not found, ${site.name}`, description: site.truth, prefix: '/', canonicalPath: null })}
 <body class="exhibit">
 <main class="lost">
   <p class="eyebrow">Empty wall</p>
@@ -221,6 +250,28 @@ function notFound() {
 </body>
 </html>`;
 }
+
+// ---------- for search engines ----------
+
+function sitemap() {
+  const day = (iso) => new Date(iso).toISOString().slice(0, 10);
+  const newest = projects.map((p) => repos[p.slug].pushed_at).sort().at(-1);
+  const entries = [
+    [abs(), newest],
+    ...projects.map((p) => [abs(`exhibits/${p.slug}/`), repos[p.slug].pushed_at]),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.map(([loc, mod]) => `  <url><loc>${esc(loc)}</loc><lastmod>${day(mod)}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+}
+
+const robots = () => `User-agent: *
+Allow: /
+
+Sitemap: ${abs('sitemap.xml')}
+`;
 
 await rm(DIST, { recursive: true, force: true });
 await mkdir(path.join(DIST, 'exhibits'), { recursive: true });
@@ -242,6 +293,8 @@ await cp(path.join(ROOT, 'art'), path.join(DIST, 'art'), { recursive: true, filt
 await writeFile(path.join(DIST, 'index.html'), frontPage());
 await writeFile(path.join(DIST, '404.html'), notFound());
 await writeFile(path.join(DIST, '.nojekyll'), '');
+await writeFile(path.join(DIST, 'sitemap.xml'), sitemap());
+await writeFile(path.join(DIST, 'robots.txt'), robots());
 for (const [i, p] of projects.entries()) {
   const dir = path.join(DIST, 'exhibits', p.slug);
   await mkdir(dir, { recursive: true });
