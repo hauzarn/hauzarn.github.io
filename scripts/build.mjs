@@ -59,15 +59,24 @@ function head({ title, description, prefix, canonicalPath = '' }) {
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${prefix}assets/fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${prefix}assets/styles.css">
+<script>try { if (localStorage.getItem('walls') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+<script src="${prefix}assets/theme.js" defer></script>
 </head>`;
 }
+
+// The H mark, redrawn from the logo: two uprights joined by a broken crossbar.
+const H_PATHS = '<rect x="0" y="0" width="22" height="114"/><rect x="31" y="48" width="18" height="14"/><rect x="58" y="48" width="31" height="14"/><rect x="88" y="0" width="22" height="114"/>';
+const logoMark = `<svg class="mark-h" viewBox="0 0 110 114" fill="currentColor" aria-hidden="true" focusable="false">${H_PATHS}</svg>`;
+
+// Hidden until theme.js runs, so without scripts there is no dead button.
+const themeToggle = `<button class="theme-toggle" type="button" hidden><span class="swatch" aria-hidden="true"></span><span class="label">White walls</span></button>`;
 
 function footer(prefix) {
   const links = site.links.map((l) => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`).join('');
   return `<footer class="site-foot">
   <p class="foot-name">${esc(site.name)}</p>
   <ul class="foot-links">${links}</ul>
-  <p class="foot-note">Artwork painted in code for this gallery. Labels drawn from each project's own repository.</p>
+  <p class="foot-note">Each painting here was made in code, a small portrait of the work beside it.</p>
 </footer>`;
 }
 
@@ -77,7 +86,7 @@ function workCard(p) {
   const info = repos[p.slug];
   const status = liveLink(p) ? '<span class="tag">Live</span>' : '';
   return `<article class="work" id="work-${p.slug}">
-  <div class="frame">${img(p, '', { sizes: '(max-width: 820px) 86vw, 34vh' })}</div>
+  <div class="hang"><div class="frame">${img(p, '', { sizes: '(max-width: 820px) 86vw, 34vh' })}</div></div>
   <div class="placard">
     <h3 class="placard-title"><a class="stretch" href="exhibits/${p.slug}/">${esc(p.title)}</a></h3>
     <p class="placard-art"><em>${esc(p.artwork.title)}</em>, <span class="num">${year(info.pushed_at)}</span></p>
@@ -90,28 +99,37 @@ function workCard(p) {
 
 function roomSection(room) {
   const works = projects.filter((p) => p.room === room.id);
+  // Each room opens with a doorway: the jambs and lintel are the wall of the
+  // space you are leaving, and they part as you walk in.
   return `<section class="room" id="room-${room.id}" aria-labelledby="room-${room.id}-title">
-  <div class="track">
-    <header class="room-head">
+  <header class="threshold">
+    <div class="opening">
       <p class="room-num">Room ${esc(room.numeral)}</p>
       <h2 class="room-title" id="room-${room.id}-title">${esc(room.title)}</h2>
+    </div>
+    <div class="door" aria-hidden="true"><span class="jamb jamb-l"></span><span class="jamb jamb-r"></span><span class="lintel"></span></div>
+  </header>
+  <div class="walls">
+    <div class="wall-text">
       <p class="room-note">${esc(room.note)}</p>
       <p class="room-count">${works.length} ${works.length === 1 ? 'work' : 'works'}</p>
-    </header>
+    </div>
     ${works.map(workCard).join('\n')}
   </div>
 </section>`;
 }
 
 function frontPage() {
-  const feature = ['maturity-assessment', 'docqual-os', 'acareview'].map((s) => projects.find((p) => p.slug === s));
   const nav = rooms.map((r) => `<li><a href="#room-${r.id}"><span>${esc(r.numeral)}</span> ${esc(r.title)}</a></li>`).join('');
   return `${head({ title: `${site.name}, a gallery of work`, description: site.truth, prefix: '' })}
 <body class="front">
 <a class="skip" href="#rooms">Skip to the gallery</a>
 <header class="site-head">
-  <a class="mark" href="./">${esc(site.name)}</a>
-  <nav aria-label="Rooms"><ul class="room-nav">${nav}</ul></nav>
+  <a class="mark" href="./">${logoMark}<span>${esc(site.name)}</span></a>
+  <div class="head-end">
+    <nav aria-label="Rooms"><ul class="room-nav">${nav}</ul></nav>
+    ${themeToggle}
+  </div>
 </header>
 <main>
   <section class="hero">
@@ -120,17 +138,15 @@ function frontPage() {
       <h1>${esc(site.name)}</h1>
       <p class="truth">${esc(site.truth)}</p>
       <p class="intro">${esc(site.intro)}</p>
-      <a class="enter" href="#room-${rooms[0].id}">Enter the gallery</a>
+      <a class="enter" href="#room-${rooms[0].id}">Come in</a>
     </div>
-    <div class="salon" aria-hidden="true">
-      ${feature.map((p, i) => `<div class="frame salon-${i}">${img(p, '', { sizes: '30vw', eager: i === 0 })}</div>`).join('')}
+    <div class="salon">
+      <div class="hang salon-portrait"><div class="frame"><img src="art/hero-portrait-600.webp" srcset="art/hero-portrait-600.webp 600w, art/hero-portrait.webp 1016w" sizes="(max-width: 900px) 70vw, 32vw" width="1016" height="1528" alt="${esc(site.name)} in a black suit, seated in a black armchair with an open laptop on his lap, in front of a large red H painted on a pale wall" fetchpriority="high" decoding="async"></div></div>
     </div>
   </section>
   <div id="rooms">${rooms.map(roomSection).join('\n')}</div>
 </main>
 ${footer('')}
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/gallery.js" defer></script>
 </body>
 </html>`;
@@ -156,12 +172,15 @@ function exhibitPage(p, i) {
 <body class="exhibit">
 <a class="skip" href="#content">Skip to the exhibit</a>
 <header class="site-head">
-  <a class="mark" href="${prefix}">${esc(site.name)}</a>
-  <a class="back" href="${prefix}#work-${p.slug}">Back to Room ${esc(room.numeral)}, ${esc(room.title)}</a>
+  <a class="mark" href="${prefix}">${logoMark}<span>${esc(site.name)}</span></a>
+  <div class="head-end">
+    <a class="back" href="${prefix}#work-${p.slug}">Back to Room ${esc(room.numeral)}, ${esc(room.title)}</a>
+    ${themeToggle}
+  </div>
 </header>
 <main id="content" class="exhibit-grid">
   <div class="exhibit-art">
-    <div class="frame">${img(p, prefix, { sizes: '(max-width: 900px) 90vw, 45vw', eager: true })}</div>
+    <div class="hang"><div class="frame">${img(p, prefix, { sizes: '(max-width: 900px) 90vw, 45vw', eager: true })}</div></div>
     <p class="caption"><em>${esc(p.artwork.title)}</em>. ${esc(p.artwork.alt)}</p>
   </div>
   <article class="exhibit-text">
@@ -177,8 +196,7 @@ function exhibitPage(p, i) {
     ${linkItems.length ? `<p class="links">${linkItems.join('')}</p>` : ''}
     ${privateNote}
     <section class="archive" aria-labelledby="archive-title">
-      <h2 id="archive-title">From the archive</h2>
-      <p class="archive-note">Every claim on this page comes from the project's own documentation.</p>
+      <h2 id="archive-title">Look closer</h2>
       <ul>${facts}</ul>
     </section>
   </article>
@@ -197,8 +215,8 @@ function notFound() {
 <body class="exhibit">
 <main class="lost">
   <p class="eyebrow">Empty wall</p>
-  <h1>Nothing hangs here.</h1>
-  <p><a class="btn" href="/">Back to the gallery</a></p>
+  <h1>Nothing hangs here yet.</h1>
+  <p><a class="btn" href="/">Take me back to the rooms</a></p>
 </main>
 </body>
 </html>`;
@@ -207,11 +225,9 @@ function notFound() {
 await rm(DIST, { recursive: true, force: true });
 await mkdir(path.join(DIST, 'exhibits'), { recursive: true });
 await cp(path.join(ROOT, 'src'), path.join(DIST, 'assets'), { recursive: true });
-// Fonts and GSAP are served from this site, so nothing loads from a third party.
+// Fonts are served from this site, so nothing loads from a third party.
 const nm = (...p) => path.join(ROOT, 'node_modules', ...p);
 const vendor = [
-  [nm('gsap', 'dist', 'gsap.min.js'), 'vendor/gsap.min.js'],
-  [nm('gsap', 'dist', 'ScrollTrigger.min.js'), 'vendor/ScrollTrigger.min.js'],
   [nm('@fontsource-variable', 'bodoni-moda', 'files', 'bodoni-moda-latin-standard-normal.woff2'), 'fonts/bodoni-moda-normal.woff2'],
   [nm('@fontsource-variable', 'bodoni-moda', 'files', 'bodoni-moda-latin-standard-italic.woff2'), 'fonts/bodoni-moda-italic.woff2'],
   [nm('@fontsource', 'atkinson-hyperlegible', 'files', 'atkinson-hyperlegible-latin-400-normal.woff2'), 'fonts/atkinson-400.woff2'],

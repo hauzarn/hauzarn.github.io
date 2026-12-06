@@ -15,8 +15,10 @@
   --red: #9b2d26;
   --red-deep: #7a221d;
   --red-wall: #6e1f1b;
-  --mat: #f4efe6;
-  --label: #efe8dc;
+  --white: #fdfcf9;
+  --light: 255, 252, 244;           /* gallery spotlight, used as rgba(var(--light), a) */
+  --mat: var(--white);
+  --label: var(--white);
   --label-ink: #1b1819;
   --label-muted: #5a5249;
   --label-accent: #8f2a23;
@@ -25,7 +27,43 @@
   --display: 'Bodoni Moda', 'Didot', Georgia, serif;
   --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --gutter: clamp(1.25rem, 4vw, 4rem);
+  /* Plaster on the walls and tooth in the label paper: faint noise, so no
+     surface reads as a flat screen colour. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* What changes with the walls. The red wall, frames, mats and labels do not. */
+  --heading: var(--white);
+  --wall-grain: var(--grain);
+  --vignette: rgba(0,0,0,.32);
+  --floor: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.2));
+  --floor-line: rgba(var(--light), .12);
+  --strip: rgba(var(--light), .55);
+  --strip-glow: rgba(var(--light), .25);
+  --mark-glow: 0 0 6px rgba(var(--light), .55);
+  --title-shadow: 0 -1px 0 rgba(255,255,255,.35), 0 2px 1px rgba(0,0,0,.55), 0 10px 18px rgba(0,0,0,.55), 0 30px 60px rgba(0,0,0,.45);
   color-scheme: dark;
+}
+
+/* White walls: a warm gallery white, just off pure so the spotlights still
+   read as brighter patches. Lettering turns to ink, the floor to pale stone. */
+:root[data-theme="light"] {
+  --wall: #ebe7e1;
+  --wall-2: #e6e1da;
+  --ink: #1d1a1a;
+  --muted: #5d554d;
+  --rule: #d2cac0;
+  --accent: #a8352a;
+  --panel: #f4f1ec;
+  --heading: #151213;
+  --wall-grain: var(--paper);
+  --vignette: rgba(70,50,35,.11);
+  --floor: linear-gradient(180deg, rgba(70,50,35,.11), rgba(70,50,35,.04));
+  --floor-line: rgba(0,0,0,.1);
+  --strip: rgba(0,0,0,.16);
+  --strip-glow: transparent;
+  --mark-glow: 0 0 0 transparent;
+  --title-shadow: 0 1px 0 rgba(255,255,255,.9), 0 3px 4px rgba(70,50,35,.12), 0 16px 30px rgba(70,50,35,.14);
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -58,7 +96,54 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--rule);
 }
-.mark { font-family: var(--display); font-size: 1.15rem; font-weight: 600; text-decoration: none; letter-spacing: .01em; }
+/* Track lighting: a thin white strip along the ceiling line. */
+.site-head::after {
+  content: ''; position: absolute; left: var(--gutter); right: var(--gutter); bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--strip) 20%, var(--strip) 80%, transparent);
+  box-shadow: 0 0 14px 1px var(--strip-glow);
+  pointer-events: none;
+}
+.mark { font-family: var(--display); font-size: 1.15rem; font-weight: 600; text-decoration: none; letter-spacing: .01em; color: var(--heading); display: inline-flex; align-items: center; gap: .65em; }
+.mark-h { width: auto; height: 1.15em; flex: none; filter: drop-shadow(var(--mark-glow)); }
+.head-end { display: flex; align-items: center; gap: 1.6rem; }
+
+/* The wall switch: a small round swatch showing the walls you would switch to. */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .8rem .35rem .45rem;
+  font: inherit; font-size: .85rem; color: var(--muted); background: transparent; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 999px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.theme-toggle[hidden] { display: none; }
+
+/* On a white wall the same frame casts a lighter, warmer shadow. */
+:root[data-theme="light"] .frame {
+  box-shadow:
+    inset 0 14px 16px -14px rgba(0,0,0,.28),
+    inset 0 -1px 0 rgba(255,255,255,.7),
+    0 1px 1px rgba(40,25,15,.35),
+    0 6px 8px -3px rgba(40,25,15,.18),
+    0 22px 28px -14px rgba(40,25,15,.24),
+    0 48px 60px -34px rgba(40,25,15,.2);
+}
+:root[data-theme="light"] .work:hover .frame, :root[data-theme="light"] .work:focus-within .frame {
+  box-shadow:
+    inset 0 14px 16px -14px rgba(0,0,0,.28),
+    inset 0 -1px 0 rgba(255,255,255,.7),
+    0 1px 1px rgba(40,25,15,.3),
+    0 12px 14px -6px rgba(40,25,15,.18),
+    0 36px 40px -18px rgba(40,25,15,.24),
+    0 70px 80px -40px rgba(40,25,15,.2);
+}
+:root[data-theme="light"] .placard { box-shadow: 0 1px 1px rgba(40,25,15,.22), 0 4px 6px -2px rgba(40,25,15,.12), 0 14px 22px -14px rgba(40,25,15,.2); }
+:root[data-theme="light"] .enter, :root[data-theme="light"] .btn { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 16px -10px rgba(40,25,15,.45); }
+.theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
+.theme-toggle .swatch {
+  width: 1.05rem; height: 1.05rem; border-radius: 50%;
+  background: #ebe7e1; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.4);
+}
+:root[data-theme="light"] .theme-toggle .swatch { background: #121011; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15), 0 1px 2px rgba(0,0,0,.25); }
+@media (max-width: 520px) { .theme-toggle .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .theme-toggle { padding: .4rem; } }
 .room-nav { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font-size: .9rem; }
 .room-nav a { text-decoration: none; color: var(--muted); }
 .room-nav a:hover { color: var(--ink); }
@@ -71,15 +156,44 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   position: relative;
   background: var(--mat);
   padding: clamp(10px, 2.2vh, 22px);
-  border: clamp(6px, 1vh, 11px) solid var(--frame);
-  outline: 1px solid #3b3434;
-  box-shadow: 0 2px 0 rgba(255,255,255,.5) inset, 0 40px 70px -24px rgba(0,0,0,.85), 0 10px 18px -8px rgba(0,0,0,.7);
+  /* A matte black moulding lit from the ceiling: its top edge catches the light,
+     its bottom edge falls into shadow. */
+  border: clamp(6px, 1vh, 11px) solid;
+  border-color: #221e1e #0d0b0b #050404 #0d0b0b;
+  outline: 1px solid #2c2626;
+  /* The moulding's lip shades the top of the mat. Outside, the frame stands a
+     couple of centimetres off the wall, so its shadow falls down and softens. */
+  box-shadow:
+    inset 0 14px 16px -14px rgba(0,0,0,.32),
+    inset 0 -1px 0 rgba(255,255,255,.7),
+    0 1px 1px rgba(0,0,0,.6),
+    0 6px 8px -3px rgba(0,0,0,.45),
+    0 22px 28px -14px rgba(0,0,0,.6),
+    0 48px 60px -34px rgba(0,0,0,.55);
+  transform: rotate(var(--lean, 0deg));
 }
-.frame::before {
-  content: ''; position: absolute; left: 50%; top: -18vh; width: 140%; height: 40vh; transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(255,236,214,.12), rgba(255,236,214,0));
-  pointer-events: none; z-index: -1;
+/* The artwork sits behind a bevelled cut in the mat: a hairline of shadow
+   along the top and left, a hairline of light along the bottom. */
+.frame img { box-shadow: -1px -1px 0 rgba(0,0,0,.12), 1px 1px 0 rgba(255,255,255,.9); }
+
+/* The hang is the patch of wall a work occupies. The light belongs to the wall,
+   so it stays put while the frame in front of it tilts or drifts. Each pool is
+   sized from its own frame and peaks in the frame's upper third, where a spot
+   angled down from the ceiling lands. */
+.hang { position: relative; }
+.hang::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: -30% -32% -14%;
+  background: radial-gradient(closest-side at 50% 42%, rgba(var(--light), .2), rgba(var(--light), .1) 45%, rgba(var(--light), .03) 78%, rgba(var(--light), 0));
 }
+@media (max-width: 900px) {
+  /* Stacked layouts have text right above each frame, so keep the pool tight. */
+  .hang::before { inset: -12% -8% -6%; background: radial-gradient(closest-side at 50% 45%, rgba(var(--light), .15), rgba(var(--light), .05) 70%, rgba(var(--light), 0)); }
+}
+/* Nobody hangs a wall perfectly level. A fraction of a degree, never the same twice. */
+.work:nth-of-type(3n+1) .frame { --lean: -.35deg; }
+.work:nth-of-type(3n+2) .frame { --lean: .25deg; }
+.work:nth-of-type(3n) .frame   { --lean: -.15deg; }
 
 /* ---------- hero ---------- */
 .hero {
@@ -88,53 +202,267 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   padding: 4rem var(--gutter);
 }
 .eyebrow { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
-.hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(3.2rem, 9vw, 8.5rem); line-height: .92; margin: 0 0 1.5rem; letter-spacing: -.02em; }
+.hero h1 {
+  font-family: var(--display); font-weight: 500; font-size: clamp(3.2rem, 9vw, 8.5rem); line-height: .92; margin: 0 0 1.5rem; letter-spacing: -.02em;
+  color: var(--heading);
+  /* Lettering mounted a few millimetres off the wall, lit from above. */
+  text-shadow: var(--title-shadow);
+}
 .truth { font-family: var(--display); font-style: italic; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.25; margin: 0 0 1.25rem; max-width: 22ch; }
 .intro { max-width: 46ch; color: var(--muted); margin: 0 0 2rem; }
 .enter, .btn {
   display: inline-block; padding: .85rem 1.4rem; background: var(--red); color: #fff;
   text-decoration: none; font-weight: 700; letter-spacing: .02em; border: 2px solid var(--red);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 22px -10px rgba(0,0,0,.8);
+  transition: transform .25s ease, box-shadow .25s ease, background .2s ease, color .2s ease;
 }
-.enter:hover, .btn:hover { background: var(--red-deep); border-color: var(--red-deep); }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn.ghost:hover { background: var(--ink); color: var(--wall); border-color: var(--ink); }
-.hero { position: relative; isolation: isolate; }
+.enter:hover, .btn:hover { background: var(--red-deep); border-color: var(--red-deep); transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 16px 28px -12px rgba(0,0,0,.9); }
+.enter:active, .btn:active { transform: translateY(0); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--heading); box-shadow: none; }
+.btn.ghost:hover { background: var(--heading); color: var(--wall); border-color: var(--heading); }
+.hero { position: relative; isolation: isolate; overflow-x: clip; }
 .hero::after {
-  content: ''; position: absolute; z-index: -2; top: 0; right: 0; bottom: 0; width: 44%;
-  background: var(--red-wall);
+  /* As wide as the salon's column plus most of a gutter either side, so the
+     nearest frame always hangs well inside the red wall, never on its edge. */
+  content: ''; position: absolute; z-index: -2; top: 0; right: 0; bottom: 0;
+  width: calc((100% - 3 * var(--gutter)) / 2.1 + 1.7 * var(--gutter));
+  /* The red feature wall: plaster grain, a little brighter near the ceiling,
+     settling darker toward the floor. The spots on each frame do the rest. */
+  background:
+    var(--grain),
+    linear-gradient(180deg, rgba(var(--light), .04), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 70%, rgba(0,0,0,.3)),
+    var(--red-wall);
   box-shadow: inset 30px 0 60px -30px rgba(0,0,0,.6);
 }
-.salon { position: relative; height: min(78vh, 720px); isolation: isolate; }
-.salon .frame { position: absolute; }
-.salon-0 { width: 52%; left: 4%; top: 6%; }
-.salon-1 { width: 34%; right: 4%; top: 0; }
-.salon-2 { width: 36%; right: 10%; bottom: 0; }
+/* Floor in front of the walls, kept inside the hero's bottom padding so no
+   frame ever stands in it. */
+.hero::before {
+  content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 2.5rem;
+  background: var(--floor);
+  border-top: 1px solid var(--floor-line);
+  pointer-events: none;
+}
+.salon { position: relative; isolation: isolate; perspective: 1400px; }
+.salon .frame {
+  --depth: 0;
+  transform: translate3d(calc(var(--px, 0) * var(--depth) * 22px), calc(var(--py, 0) * var(--depth) * 14px), calc(var(--depth) * 30px)) rotate(var(--lean, 0deg));
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+/* One portrait, hung centred on the red wall. */
+/* One portrait, hung centred on the red wall, as tall as the wall allows
+   without outgrowing its column. */
+.salon-portrait { position: relative; width: min(100%, 430px, 50vh); margin-inline: auto; }
+.salon-portrait.hang::before { inset: -14% -10% -6%; }
+.salon-portrait .frame { --depth: 1; --lean: -.25deg; }
+.salon-portrait img { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: auto; }
-  .hero::after { top: auto; width: 100%; height: calc(80vw + 4rem); }
-  .salon { height: 80vw; }
-  .salon-0 { width: 50%; left: 0; top: 8%; }
-  .salon-1, .salon-2 { width: 30%; right: 4%; }
-  .salon-2 { right: 12%; }
+  /* The red wall starts 2rem above the salon, and no frame hangs closer than
+     that to its top edge, so the light stays on the red. */
+  /* The red wall rises 2rem above the portrait. The portrait is about 1.4
+     times as tall as it is wide, frame included. */
+  .hero::after { top: auto; width: 100%; height: calc(min(72vw, 400px) * 1.4 + 2rem + 4rem); }
+  .salon { margin-top: 2rem; }
+  .salon-portrait { width: min(72vw, 400px); }
 }
 
 /* ---------- rooms ---------- */
-.room { border-top: 1px solid var(--rule); overflow: hidden; }
-.room:nth-child(even) { background: var(--wall-2); }
-.track {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 4rem 3rem; padding: 5rem var(--gutter);
+/* Every room is painted its own colour, the way a museum changes wall colour
+   between galleries, so you always know you have stepped somewhere new. */
+:root {
+  --room-1: #13211d;   /* bottle green */
+  --room-2: #261416;   /* oxblood */
+  --room-3: #221a13;   /* umber */
+  --room-4: #141c26;   /* slate */
+  --jamb-shade: rgba(0,0,0,.08), rgba(0,0,0,.28);
 }
-.room-head { align-self: start; max-width: 34ch; }
-.room-num { font-family: var(--display); color: var(--accent); font-size: 1.1rem; margin: 0; }
-.room-title { font-family: var(--display); font-weight: 500; font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1; margin: .3rem 0 1rem; }
-.room-note { color: var(--muted); margin: 0 0 .8rem; }
-.room-count { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+:root[data-theme="light"] {
+  --room-1: #e1e6df;   /* sage */
+  --room-2: #ede1dd;   /* blush plaster */
+  --room-3: #ebe4d9;   /* stone */
+  --room-4: #dfe4ea;   /* mist */
+  --jamb-shade: rgba(70,50,35,.03), rgba(70,50,35,.09);
+}
+/* Each room knows its own wall and the wall of the space before it. */
+.room:nth-child(4n+1) { --room-wall: var(--room-1); --prev-wall: var(--room-4); }
+.room:nth-child(4n+2) { --room-wall: var(--room-2); --prev-wall: var(--room-1); }
+.room:nth-child(4n+3) { --room-wall: var(--room-3); --prev-wall: var(--room-2); }
+.room:nth-child(4n)   { --room-wall: var(--room-4); --prev-wall: var(--room-3); }
+.room:first-child { --prev-wall: var(--wall); }
 
-.work { position: relative; isolation: isolate; display: grid; gap: 1.6rem; align-content: start; }
-.work .frame { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-.work:hover .frame, .work:focus-within .frame { transform: translateY(-6px); }
-.placard { background: var(--label); color: var(--label-ink); padding: 1.1rem 1.2rem 1.2rem; box-shadow: 0 12px 24px -12px rgba(0,0,0,.8); font-size: .95rem; max-width: 38ch; }
+.room {
+  position: relative; isolation: isolate; overflow: clip;
+  /* Plaster grain, and the corners falling away from the light. */
+  background:
+    var(--wall-grain),
+    radial-gradient(130% 100% at 50% 45%, transparent 55%, var(--vignette)),
+    var(--room-wall);
+}
+/* The threshold: an opening in the wall you are leaving. Through it, the next
+   room is lit, and its name is lettered on the far wall. */
+.threshold {
+  --open: 40%;             /* how wide the doorway stands before you walk through */
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: min(88svh, 820px);
+  display: grid; place-items: center; text-align: center;
+  padding: 6rem var(--gutter) 4rem;
+  view-timeline: --door block;
+}
+/* Light pouring through the opening: brightest on the far wall, behind the lettering. */
+.threshold::before {
+  content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(42% 60% at 50% 46%, rgba(var(--light), .13), rgba(var(--light), .04) 60%, rgba(var(--light), 0));
+}
+:root[data-theme="light"] .threshold::before { background: radial-gradient(42% 60% at 50% 46%, rgba(255,255,255,.7), rgba(255,255,255,.2) 60%, rgba(255,255,255,0)); }
+.opening { max-width: min(var(--open) - 2rem, 30rem); }
+.room-num { font-family: var(--display); color: var(--accent); font-size: 1.1rem; margin: 0; letter-spacing: .04em; }
+.room-title {
+  font-family: var(--display); font-weight: 500; font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.02; margin: .4rem 0 0;
+  color: var(--heading); text-shadow: var(--title-shadow);
+}
+
+/* The door is drawn in the previous room's paint. Its inner edges show the
+   wall's thickness, catching a little light, and throw shadow into the room.
+   Each side is half the threshold wide: the wall on the outer part, and a
+   sliding glass pane on the inner part, so wall and glass part together. */
+.door { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.jamb, .lintel { position: absolute; transform: translate(0, 0); }
+.jamb { top: 0; bottom: 0; width: 50%; }
+.jamb-l { left: 0; }
+.jamb-r { right: 0; }
+.jamb::before, .lintel {
+  /* The near side of the wall is out of the room's light, so it reads a shade darker. */
+  background: var(--wall-grain), linear-gradient(180deg, var(--jamb-shade)), var(--prev-wall);
+}
+.jamb::before { content: ''; position: absolute; top: 0; bottom: 0; width: calc(100% - var(--open) + 1px); }
+.jamb-l::before { left: 0;  box-shadow: inset -10px 0 0 -8px rgba(var(--light), .1), 26px 0 50px -10px rgba(0,0,0,.55); }
+.jamb-r::before { right: 0; box-shadow: inset 10px 0 0 -8px rgba(var(--light), .1), -26px 0 50px -10px rgba(0,0,0,.55); }
+.lintel { left: 0; right: 0; top: 0; height: 4.5rem; box-shadow: inset 0 -10px 0 -8px rgba(var(--light), .1), 0 26px 50px -10px rgba(0,0,0,.55); }
+:root[data-theme="light"] .jamb-l::before { box-shadow: inset -10px 0 0 -8px rgba(255,255,255,.7), 22px 0 44px -12px rgba(40,25,15,.22); }
+:root[data-theme="light"] .jamb-r::before { box-shadow: inset 10px 0 0 -8px rgba(255,255,255,.7), -22px 0 44px -12px rgba(40,25,15,.22); }
+:root[data-theme="light"] .lintel { box-shadow: inset 0 -10px 0 -8px rgba(255,255,255,.7), 0 22px 44px -12px rgba(40,25,15,.22); }
+
+/* The glass. No blur behind it, which would be redrawn on every frame of
+   scrolling: just paint. A faint tint, two streaks of reflected ceiling light,
+   bright polished edges, a frosted safety band at eye level, and a slim steel
+   pull handle by the meeting edge. All of it is drawn once and slides. */
+.jamb::after {
+  content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; width: var(--open);   /* behind the wall: it slides into a pocket */
+  --glass-tint: rgba(var(--light), .035);
+  --glass-glint: rgba(255,255,255,.075);
+  --glass-edge: rgba(255,255,255,.22);
+  --glass-band: rgba(var(--light), .07);
+  --glass-pull: linear-gradient(90deg, #6d6a66, #d9d5cf 45%, #8a8580);
+  background:
+    var(--glass-pull) var(--pull-x) 52% / 4px 24% no-repeat,
+    linear-gradient(var(--glass-band), var(--glass-band)) 0 64% / 100% 6px no-repeat,
+    linear-gradient(var(--glass-band), var(--glass-band)) 0 calc(64% + 12px) / 100% 2px no-repeat,
+    linear-gradient(112deg, transparent 18%, var(--glass-glint) 22%, transparent 29%, transparent 58%, var(--glass-glint) 60%, transparent 64%),
+    linear-gradient(180deg, rgba(var(--light), .05), var(--glass-tint) 40%, rgba(0,0,0,.06));
+  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 0 24px rgba(var(--light), .04);
+}
+.jamb-l::after { right: 0; --pull-x: calc(100% - 22px); border-right: 1px solid rgba(0,0,0,.35); }
+.jamb-r::after { left: 0;  --pull-x: 22px;              border-left: 1px solid rgba(0,0,0,.35); }
+:root[data-theme="light"] .jamb::after {
+  --glass-tint: rgba(170,195,200,.07);
+  --glass-glint: rgba(255,255,255,.55);
+  --glass-edge: rgba(40,50,55,.22);
+  --glass-band: rgba(255,255,255,.6);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 0 0 2px rgba(255,255,255,.6), 0 10px 30px -18px rgba(40,25,15,.25);
+}
+
+/* Without motion, or without a script to open it, the door simply stands
+   open: the room is never hidden behind it. */
+.jamb-l { transform: translateX(-105%); }
+.jamb-r { transform: translateX(105%); }
+.lintel { transform: translateY(-105%); }
+.jamb-l::after { transform: translateX(-100%); }
+.jamb-r::after { transform: translateX(100%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Walking up to the doorway and through it, all tied to your own scrolling.
+     The doorway grows as you near it. The glass glides into the wall first,
+     like a door that has seen you coming, then the wall parts as you step
+     through. The far wall grows too, but less, because it is further away.
+     Fully open by the time the threshold reaches the top of the screen.
+     Transforms only, so the browser never has to lay the page out again. */
+  .door { transform-origin: 50% 58%; }
+  @supports (animation-timeline: view()) {
+    :root:not(.doors) :is(.door, .opening, .jamb, .lintel, .jamb::after) { animation: linear both; animation-timeline: --door; }
+    :root:not(.doors) .door { animation-name: approach; animation-range: cover 0% cover 52%; }
+    :root:not(.doors) .opening { animation-name: far-wall; animation-range: cover 0% cover 52%; }
+    :root:not(.doors) .jamb::after { animation-range: cover 6% cover 28%; animation-timing-function: cubic-bezier(.45,0,.25,1); }
+    :root:not(.doors) .jamb-l::after { animation-name: glide-l; }
+    :root:not(.doors) .jamb-r::after { animation-name: glide-r; }
+    :root:not(.doors) :is(.jamb, .lintel) { animation-range: cover 26% cover 52%; }
+    :root:not(.doors) .jamb-l { animation-name: part-l; }
+    :root:not(.doors) .jamb-r { animation-name: part-r; }
+    :root:not(.doors) .lintel { animation-name: lift; }
+  }
+  /* Browsers without scroll-linked animation: gallery.js writes how far you
+     are through each threshold into --p (0 to 1) and the same moves follow it. */
+  .doors .threshold { --g: clamp(0, (var(--p, 1) - .06) / .22, 1); --w: clamp(0, (var(--p, 1) - .26) / .26, 1); --a: min(1, var(--p, 1) / .52); }
+  .doors .door { transform: scale(calc(1 + .45 * var(--a))); }
+  .doors .opening { transform: scale(calc(.88 + .12 * var(--a))); }
+  .doors .jamb-l::after { transform: translateX(calc(-100% * var(--g))); }
+  .doors .jamb-r::after { transform: translateX(calc(100% * var(--g))); }
+  .doors .jamb-l { transform: translateX(calc(-105% * var(--w))); }
+  .doors .jamb-r { transform: translateX(calc(105% * var(--w))); }
+  .doors .lintel { transform: translateY(calc(-105% * var(--w))); }
+}
+@keyframes approach { from { transform: none; } to { transform: scale(1.45); } }
+@keyframes far-wall { from { transform: scale(.88); } to { transform: none; } }
+@keyframes part-l { from { transform: none; } to { transform: translateX(-105%); } }
+@keyframes part-r { from { transform: none; } to { transform: translateX(105%); } }
+@keyframes lift   { from { transform: none; } to { transform: translateY(-105%); } }
+@keyframes glide-l { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes glide-r { from { transform: none; } to { transform: translateX(100%); } }
+
+/* Inside the room: the wall text by the entrance, then the works hung in
+   two staggered rows, the way a curator spaces a wall by eye. */
+.walls {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 4rem 3rem; padding: 2rem var(--gutter) 7rem;
+}
+.wall-text { max-width: 34ch; }
+.room-note { color: var(--muted); margin: 0 0 .8rem; font-size: 1.05rem; }
+.room-count { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+@media (min-width: 1000px) {
+  .walls { grid-template-columns: minmax(0, 17rem) repeat(2, minmax(0, 26rem)); justify-content: space-between; column-gap: clamp(3rem, 5vw, 6rem); row-gap: 7rem; }
+  .wall-text { position: sticky; top: 7rem; align-self: start; grid-row: span 9; padding-top: 1rem; border-top: 2px solid var(--accent); }
+  .walls .work:nth-of-type(even) { margin-top: 9rem; }
+}
+
+.work { position: relative; isolation: isolate; display: grid; gap: 1.6rem; align-content: start; scroll-margin-top: 6rem; }
+.work { perspective: 1200px; }
+/* The spotlights come up on each work as you reach it. */
+.lights .work .hang::before { opacity: 0; transition: opacity 1.4s ease .2s; }
+.lights .work.on .hang::before { opacity: 1; }
+.work .frame {
+  transform: rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)) rotate(var(--lean, 0deg));
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease;
+}
+/* Stepping closer: the frame comes off the wall a little, straightens up,
+   and its shadow grows longer and softer. */
+.work:hover .frame, .work:focus-within .frame {
+  transform: rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)) translateY(-6px);
+  box-shadow:
+    inset 0 14px 16px -14px rgba(0,0,0,.32),
+    inset 0 -1px 0 rgba(255,255,255,.7),
+    0 1px 1px rgba(0,0,0,.5),
+    0 12px 14px -6px rgba(0,0,0,.45),
+    0 36px 40px -18px rgba(0,0,0,.6),
+    0 70px 80px -40px rgba(0,0,0,.55);
+}
+.work.tilting .frame { transition: transform .15s ease-out, box-shadow .6s ease; }
+.placard {
+  position: relative; color: var(--label-ink); padding: 1.1rem 1.2rem 1.2rem; font-size: .95rem; max-width: 38ch;
+  /* Card stock mounted flat on the wall: paper tooth, a hairline of red at the
+     top, and only the thin shadow a few millimetres of board would cast. */
+  background: var(--paper), var(--label);
+  border-top: 2px solid var(--label-accent);
+  box-shadow: 0 1px 1px rgba(0,0,0,.45), 0 4px 6px -2px rgba(0,0,0,.35), 0 14px 22px -14px rgba(0,0,0,.6);
+}
 .placard-title { font-family: var(--body); font-size: 1.05rem; margin: 0 0 .15rem; line-height: 1.3; }
 .placard-title a { text-decoration: none; }
 .stretch::after { content: ''; position: absolute; inset: 0; z-index: 1; }
@@ -145,23 +473,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .placard a:focus-visible { outline-color: var(--label-accent); }
 .tag { display: inline-block; margin-left: .5rem; padding: .05rem .45rem; border: 1px solid currentColor; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
 
-/* Horizontal walk-through, switched on by gallery.js on wide screens only */
-.walk .room { height: 100svh; display: flex; align-items: center; }
-.walk .track {
-  display: flex; flex-wrap: nowrap; align-items: center; gap: 8vw;
-  padding: 0 12vw 0 var(--gutter); width: max-content; will-change: transform;
+@media (max-width: 700px) {
+  /* A phone's screen is itself narrow, so the doorway starts wider and lower. */
+  .threshold { --open: 54%; min-height: 70svh; padding-top: 5rem; }
+  .lintel { height: 3rem; }
+  .opening { max-width: calc(var(--open) * .9); }
+  .room-title { font-size: clamp(1.9rem, 8vw, 2.4rem); }
 }
-.walk .room-head { flex: 0 0 28rem; max-width: 28rem; }
-.walk .work { flex: 0 0 auto; grid-template-columns: auto 18rem; align-items: end; gap: 2.2rem; }
-.walk .work .frame { width: calc(min(66svh, 640px) * .8); }
-.walk .placard { width: 18rem; }
 
 /* ---------- exhibit ---------- */
 .exhibit-grid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter);
   padding: 4rem var(--gutter) 5rem; align-items: start;
 }
-.exhibit-art { position: sticky; top: 6rem; isolation: isolate; background: var(--red-wall); padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 3rem) 1.6rem; box-shadow: inset 0 30px 60px -30px rgba(0,0,0,.5); }
+.exhibit-art {
+  position: sticky; top: 6rem; isolation: isolate; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 3rem) 1.6rem;
+  background:
+    var(--grain),
+    linear-gradient(180deg, rgba(var(--light), .04), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 70%, rgba(0,0,0,.3)),
+    var(--red-wall);
+  box-shadow: inset 0 30px 60px -30px rgba(0,0,0,.5), 0 40px 80px -40px rgba(0,0,0,.8);
+}
 .exhibit-art .frame { max-width: min(100%, calc((100svh - 12rem) * .8)); margin: 0 auto; }
 .caption { font-size: .85rem; color: #f0dcd6; max-width: 60ch; margin: 1.4rem auto 0; text-align: center; }
 .exhibit-text { max-width: 62ch; }
@@ -175,9 +507,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .ladder dd { margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0 0 1rem; }
 .private { color: var(--muted); font-size: .95rem; margin: 0 0 2.4rem; }
-.archive { margin-top: 3rem; padding: 1.6rem 1.6rem .6rem; background: var(--panel); border-top: 3px solid var(--red); }
-.archive h2 { font-family: var(--display); font-weight: 500; font-size: 1.6rem; margin: 0 0 .3rem; }
-.archive-note { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
+.archive { margin-top: 3rem; padding: 1.6rem 1.6rem .6rem; background: linear-gradient(180deg, rgba(var(--light), .04), rgba(var(--light), 0) 40%), var(--panel); border-top: 3px solid var(--red); box-shadow: inset 0 1px 0 rgba(var(--light), .06), 0 24px 50px -30px rgba(0,0,0,.9); }
+.archive h2 { font-family: var(--display); font-weight: 500; font-size: 1.6rem; margin: 0 0 1rem; }
 .archive ul { list-style: none; margin: 0; padding: 0; }
 .archive li { padding: .8rem 0; border-top: 1px solid var(--rule); }
 .archive li p { margin: 0; }
@@ -199,6 +530,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
 /* ---------- footer ---------- */
 .site-foot { padding: 3rem var(--gutter); border-top: 1px solid var(--rule); display: grid; gap: .6rem; }
-.foot-name { font-family: var(--display); font-size: 1.4rem; margin: 0; }
+.foot-name { font-family: var(--display); font-size: 1.4rem; margin: 0; color: var(--heading); }
+
+/* No tilting or parallax for anyone who asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .salon .frame, .work .frame, .enter, .btn { transition: none; }
+  .salon .frame, .work .frame, .work:hover .frame, .work:focus-within .frame { transform: rotate(var(--lean, 0deg)); }
+}
 .foot-links { display: flex; flex-wrap: wrap; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
 .foot-note { color: var(--muted); font-size: .85rem; margin: .4rem 0 0; }

@@ -2,11 +2,10 @@
 
 site:
   name: Mohau Ramasedi
-  truth: I turn messy lab and business processes into working tools.
+  truth: Wherever a process gets messy, I end up building a tool for it.
   intro: >-
-    Thirteen works in four rooms, from the lab bench to the lecture hall.
-    Each label tells you what the work is for. Step closer and each exhibit
-    shows you how it was made.
+    Somewhere between the lab, the lecture hall, the boardroom and the gym,
+    these thirteen things got made, each one for someone who was stuck.
   github: https://github.com/hauzarn
   links:
     - label: GitHub
@@ -16,19 +15,19 @@ rooms:
   - id: lab
     numeral: I
     title: The Lab and the Clinic
-    note: Tools for the places where a missing signature is a finding.
+    note: Made for the bench and the ward, where a missing signature counts as a finding.
   - id: learning
     numeral: II
     title: Learning
-    note: For students, lecturers and supervisors, and for readers who would rather not read.
+    note: Made for the lecture hall, for students, lecturers and supervisors, and for readers who would rather not read.
   - id: everyday
     numeral: III
     title: Money and Habit
-    note: Small daily tools. Two of them take opposite views on whether money should feel like a game.
+    note: Made for the kitchen table and the gym floor. Two of them still argue about whether money should feel like a game.
   - id: data
     numeral: IV
     title: Data Studies
-    note: Early analyses, where the habit of asking what the numbers are really saying began.
+    note: Made for the questions that would not leave me alone. This is where I started asking what the numbers are really saying.
 
 projects:
 
