@@ -1,7 +1,7 @@
 {
   "name": "hauzarn-portfolio",
   "version": "1.0.0",
-  "description": "Mohau Ramasedi's portfolio, hung like a gallery",
+  "description": "Mohau Ramasedi's portfolio",
   "scripts": {
     "fetch": "node scripts/fetch.mjs",
     "build": "node scripts/build.mjs",

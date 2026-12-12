@@ -1,63 +1,63 @@
-# Gallery manifest. Every label and ladder rung cites the facts behind it.
+# Portfolio manifest. Every summary and label cites the facts behind it.
+#
+# screenshot is optional. Where it is missing, the project shows its artwork
+# (an illustration) instead. A .jpg screenshot needs a -small.jpg beside it.
+# featured: true puts a project in the large cards at the top of the page.
 
 site:
   name: Mohau Ramasedi
   url: https://hauzarn.github.io/
+  role: Digital transformation advisor for African healthcare, and builder of the tools.
   truth: Wherever a process gets messy, I end up building a tool for it.
   intro: >-
-    Somewhere between the lab, the lecture hall, the boardroom and the gym,
-    these thirteen things got made, each one for someone who was stuck.
+    Thirteen of those tools are here, made for labs, hospitals, lecture halls
+    and my own budget.
+  email: info@hauzarn.cc
   github: https://github.com/hauzarn
   links:
     - label: GitHub
       url: https://github.com/hauzarn
+    - label: Hauzarn Advisory
+      url: https://hauzarn.cc
 
 rooms:
   - id: lab
-    numeral: I
-    title: The Lab and the Clinic
-    note: Made for the bench and the ward, where a missing signature counts as a finding.
+    title: Lab and clinic
   - id: learning
-    numeral: II
     title: Learning
-    note: Made for the lecture hall, for students, lecturers and supervisors, and for readers who would rather not read.
   - id: everyday
-    numeral: III
-    title: Money and Habit
-    note: Made for the kitchen table and the gym floor. Two of them still argue about whether money should feel like a game.
+    title: Money and fitness
   - id: data
-    numeral: IV
-    title: Data Studies
-    note: Made for the questions that would not leave me alone. This is where I started asking what the numbers are really saying.
+    title: Data studies
 
 projects:
 
   - slug: maturity-assessment
     room: lab
+    featured: true
     title: Digital Transformation Maturity Assessment
     medium: React, Vite, PDF reports
+    screenshot:
+      file: shots/maturity-assessment.jpg
+      device: desktop
+      width: 1440
+      height: 900
+      alt: The assessment's start page, a Transformed Health banner of healthcare workers above a summary of 15 dimensions, 3 pillars and about 18 minutes to complete.
     artwork:
       file: art/maturity-assessment.webp
       title: Fifteen Readings
       alt: Fifteen painted wedges arranged in a circle, in three bands of colour, some filled to the rim and some barely begun.
+    summary:
+      text: A digital maturity assessment for healthcare organisations, with a PDF report for the board.
+      facts: [hdt-1, hdt-2]
     label:
       text: >-
-        Where does your hospital really stand on digital? This assessment asks
-        leaders to rate their organisation across 15 dimensions of people,
-        technology and governance, built for African healthcare rather than
-        borrowed from a Western checklist. The answer arrives on screen, and
-        as a PDF the board can read.
-      facts: [hdt-1, hdt-2, hdt-3, hdt-4]
-    ladder:
-      feature:
-        text: A 15-dimension digital maturity assessment for healthcare organisations.
-        facts: [hdt-1]
-      benefit:
-        text: A leader sees which areas are on track and which need urgent attention, with a PDF report ready for the board.
-        facts: [hdt-2, hdt-5]
-      benefit_of_benefit:
-        text: Walk into the board meeting with evidence, not a hunch.
-        facts: [hdt-2, hdt-3]
+        Hospital leaders rate their organisation across 15 dimensions in three
+        pillars: people, technology, and governance. The questions are adapted
+        from peer-reviewed research, including work on digital health in
+        Africa. Each dimension comes back banded from High Maturity to Needs
+        Urgent Attention, on screen and as a downloadable PDF.
+      facts: [hdt-1, hdt-3, hdt-5, hdt-2]
     facts:
       - id: hdt-1
         text: Measures 15 dimensions grouped into three pillars, People, Technology, and Institutional and Governance.
@@ -77,30 +77,30 @@ projects:
 
   - slug: docqual-os
     room: lab
+    featured: true
     title: DocQual OS
     medium: React, Supabase, Postgres row-level security, Cloudflare
+    screenshot:
+      file: shots/docqual-os.jpg
+      device: desktop
+      width: 1440
+      height: 900
+      alt: The DocQual OS home page, headed The operating system for lab document control, beside a sample SOP card showing its audit trail and how many staff have read it.
     artwork:
       file: art/docqual-os.webp
       title: Prove It
       alt: Overlapping paper-like sheets stacked in a careful column, each edge marked with a small seal, on a pale clinical blue ground.
+    summary:
+      text: A quality management system that keeps a laboratory's controlled documents and sign-offs in one place.
+      facts: [qms-1, qms-4]
     label:
       text: >-
-        Every lab assessment comes down to two words: prove it. DocQual OS
-        keeps SOPs, logs and charts in one controlled place, takes each one
-        through draft, review and publish, and records who read and
-        acknowledged it, and when. Every change lands in an audit log that
-        can only be added to.
+        DocQual OS holds a lab's SOPs, workflow diagrams, temperature and
+        maintenance logs, and monthly charts. Each document moves from draft
+        to review to publish, and staff only ever see the published version.
+        Staff sign off what they have read, optionally after a short quiz, and
+        every action is written to an append-only audit log.
       facts: [qms-1, qms-2, qms-3, qms-4, qms-5]
-    ladder:
-      feature:
-        text: A multi-tenant quality management system for laboratories.
-        facts: [qms-1]
-      benefit:
-        text: One controlled place to author, review, publish and prove sign-off on the documents ISO 15189 asks for.
-        facts: [qms-1, qms-3, qms-4]
-      benefit_of_benefit:
-        text: When the assessor asks who read the SOP and when, the answer is already written down.
-        facts: [qms-4, qms-5]
     facts:
       - id: qms-1
         text: A multi-tenant QMS that gives a lab one controlled place for the documents a standard such as ISO 15189 requires.
@@ -128,24 +128,18 @@ projects:
       file: art/acareview.webp
       title: Kept and Dismissed
       alt: Horizontal strokes like lines of handwriting, a few circled in warm ochre, others struck through in grey.
+    summary:
+      text: A review platform for postgraduate theses that checks references and alignment before a reviewer signs off.
+      facts: [acr-1, acr-3, acr-4]
     label:
       text: >-
-        A thesis review where the machine does the hunting and a person does
-        the judging. AcaReview reads a Word draft, checks objectives against
-        results and conclusions, and tests every reference against Crossref,
-        OpenAlex and DOAJ. A reviewer keeps or dismisses each finding, and the
-        student gets the feedback back as comments in their own document.
-      facts: [acr-1, acr-2, acr-3, acr-4, acr-5]
-    ladder:
-      feature:
-        text: A review platform for postgraduate theses.
-        facts: [acr-1]
-      benefit:
-        text: Automated checks flag alignment, reference and structure problems, and the reviewer decides which ones the student sees.
-        facts: [acr-2, acr-3, acr-4, acr-6]
-      benefit_of_benefit:
-        text: A reviewer spends their time judging the argument, not hunting for broken references.
-        facts: [acr-3, acr-4]
+        AcaReview reads a Word thesis, checks its objectives against its
+        results and conclusions, and looks up every reference in Crossref,
+        OpenAlex and DOAJ. A reviewer keeps or dismisses each finding before
+        anything is released, and the student receives the feedback as
+        comments in a copy of their own draft. In the public beta the
+        automated checks are switched off for now.
+      facts: [acr-1, acr-2, acr-3, acr-4, acr-5, acr-7]
     facts:
       - id: acr-1
         text: Reads an uploaded .docx thesis into a map of sections, paragraphs and citations.
@@ -167,29 +161,29 @@ projects:
 
   - slug: matricuready
     room: learning
+    featured: true
     title: MatricuReady
     medium: Vanilla JavaScript, service worker, Firebase
+    screenshot:
+      file: shots/matricuready.jpg
+      device: phone
+      width: 780
+      height: 1688
+      alt: MatricuReady on a phone, the English FAL home screen with the key exam dates and a bottom bar for practice, lessons, papers and progress.
     artwork:
       file: art/matricuready.webp
       title: Offline, Still Rising
       alt: Stepped blocks of warm colour climbing from left to right towards a low sun, with a faint grid behind them.
+    summary:
+      text: An offline Grade 12 revision app for English FAL and Life Sciences.
+      facts: [mr-1, mr-2]
     label:
       text: >-
-        Matric revision that still works when the data runs out. MatricuReady
-        installs to a phone like an app, works offline, and covers English
-        First Additional Language and Life Sciences, each with its own
-        lessons, practice questions, past paper links and readiness score.
+        MatricuReady installs to a phone and keeps working without data.
+        Learners choose English First Additional Language or Life Sciences,
+        and each subject has its own lessons, practice questions, past paper
+        links, exam dates and readiness score.
       facts: [mr-1, mr-2, mr-3]
-    ladder:
-      feature:
-        text: An installable, offline Grade 12 exam preparation app.
-        facts: [mr-1]
-      benefit:
-        text: Learners practise English FAL and Life Sciences on their phones, with or without a connection.
-        facts: [mr-1, mr-2]
-      benefit_of_benefit:
-        text: A learner keeps practising when the data runs out, and walks into the exam having actually done the work.
-        facts: [mr-1, mr-3]
     facts:
       - id: mr-1
         text: A self-hosted, installable, offline-capable web app for Grade 12 NSC exam preparation.
@@ -213,24 +207,16 @@ projects:
       file: art/grader.webp
       title: Three Marks, One Result
       alt: Three translucent circles of colour overlapping, their shared centre painted a single deep tone.
+    summary:
+      text: A grading app that merges several lecturers' marks into one released result.
+      facts: [gr-1, gr-3]
     label:
       text: >-
-        When three lecturers mark the same presentation, someone has to merge
-        the marks. Grader does it. The owner sets up an event and a class
-        list, invites colleagues, and each one marks in a table built for the
-        keyboard. Results are averaged, checked, released once and locked,
-        with CSV and Excel downloads.
-      facts: [gr-1, gr-2, gr-3, gr-4]
-    ladder:
-      feature:
-        text: A multi-user grading app for lecturers assessing presentations and projects.
-        facts: [gr-1]
-      benefit:
-        text: Several lecturers mark the same students, and the app averages their marks into one released result.
-        facts: [gr-2, gr-3]
-      benefit_of_benefit:
-        text: The panel finishes marking with one agreed set of results, not a pile of spreadsheets to merge.
-        facts: [gr-3, gr-4]
+        An owner sets up an event, pastes a class list and invites the other
+        lecturers. Each lecturer marks in a table that works with Tab and
+        Enter, then submits. Grader averages the submitted marks, locks them
+        on release, and exports CSV and Excel files.
+      facts: [gr-2, gr-5, gr-3, gr-4]
     facts:
       - id: gr-1
         text: A multi-user MVP for lecturer assessment of presentations and projects.
@@ -252,28 +238,26 @@ projects:
     room: learning
     title: Windows Basics Cheatsheet
     medium: HTML, CSS, vanilla JavaScript, GSAP
+    screenshot:
+      file: shots/windows-basics.jpg
+      device: phone
+      width: 780
+      height: 1688
+      alt: The guide on a phone, titled Computer Basics for Your First Year, with cards translating a phone tap into a click and a long press into a right-click.
     artwork:
       file: art/windows-basics.webp
       title: Tap, Click
       alt: A tall rounded phone shape and a wide four-paned window shape, painted side by side and joined by a single bright stroke.
+    summary:
+      text: A guide that teaches first-year students Windows through the phone habits they already have.
+      facts: [wb-1, wb-2]
     label:
       text: >-
-        Plenty of first-year students arrive fluent in phones and unsure on a
-        Windows PC. This guide meets them where they are. It translates taps
-        and long-presses into clicks and right-clicks, walks through a
-        seven-step task from PDF to Word, and lists the shortcuts worth
-        knowing, each with its phone equivalent.
+        Many first-year students are comfortable on a phone and unsure on a
+        Windows PC. The guide maps taps and long presses to clicks and
+        right-clicks, walks through a seven-step task from PDF to Word, and
+        lists useful shortcuts with their phone equivalents.
       facts: [wb-1, wb-2, wb-3, wb-4]
-    ladder:
-      feature:
-        text: An interactive, mobile-friendly guide to Windows basics.
-        facts: [wb-1]
-      benefit:
-        text: First-year students learn the computer through the phone habits they already have.
-        facts: [wb-2, wb-4]
-      benefit_of_benefit:
-        text: The student who grew up on a phone walks into the computer lab and keeps up.
-        facts: [wb-1, wb-5]
     facts:
       - id: wb-1
         text: A beginner-first web guide for first-year students, many of whom are comfortable on smartphones but uncertain on Windows PCs.
@@ -293,30 +277,30 @@ projects:
 
   - slug: ai-native-mind
     room: learning
+    featured: true
     title: The AI-Native Mind
     medium: HTML, CSS, JavaScript, Firestore
+    screenshot:
+      file: shots/ai-native-mind.jpg
+      device: phone
+      width: 780
+      height: 1688
+      alt: The AI-Native Mind on a phone, the book's opening page with the question it answers, and buttons for notes and contents along the top.
     artwork:
       file: art/ai-native-mind.webp
       title: Red Shelf
       alt: A row of upright matte red and black rectangles like book spines, one pulled slightly forward and lit.
+    summary:
+      text: A phone-first e-book that turns four strategy documents into twelve short chapters.
+      facts: [bm-1, bm-2]
     label:
       text: >-
-        A book for people who do not read books. The AI-Native Mind turns four
-        dense strategy documents into twelve short chapters, designed for the
-        phone, with highlights and notes that follow the reader from one
-        device to the next. It is the first title on a shelf built to hold
-        more.
-      facts: [bm-1, bm-2, bm-3, bm-4]
-    ladder:
-      feature:
-        text: A designed e-book in a small personal study library.
-        facts: [bm-1, bm-4]
-      benefit:
-        text: Four long source documents become twelve short chapters a reluctant reader can finish.
-        facts: [bm-1, bm-2]
-      benefit_of_benefit:
-        text: Understand what makes people and companies faster with AI, without wading through the source material.
-        facts: [bm-1, bm-5]
+        The book asks what makes a person, a team and a company faster with
+        AI. It draws only on four source documents, merged by theme, and is
+        written for adults who do not enjoy reading. Highlights, notes and
+        reading position sync across devices, and it is the first title in a
+        study library built to hold more.
+      facts: [bm-5, bm-2, bm-1, bm-3, bm-4]
     facts:
       - id: bm-1
         text: Twelve chapters of about 10,000 words, written for a curious adult who does not enjoy reading.
@@ -340,24 +324,17 @@ projects:
       file: art/debt-free.webp
       title: To the Cent
       alt: A staircase of dark blocks stepping down towards a wide calm horizon of pale green.
+    summary:
+      text: A mobile debt payoff and spending tracker for South Africa.
+      facts: [df-1]
     label:
       text: >-
-        Spending and debt on one screen, with nothing in the way. Logging a
-        purchase is amount, category, save. Behind that, every debt is
-        tracked to the cent, and one toggle compares paying the highest
-        interest first against the smallest balance first, showing the months
-        and interest an extra payment would save.
-      facts: [df-1, df-2, df-3, df-4]
-    ladder:
-      feature:
-        text: A mobile-first debt payoff and spending tracker for South Africa.
-        facts: [df-1]
-      benefit:
-        text: Logging a purchase takes seconds, and the payoff tools show which order clears debt with the least interest.
-        facts: [df-2, df-4]
-      benefit_of_benefit:
-        text: Know where every rand went, and roughly when the last debt goes.
-        facts: [df-3, df-5]
+        Logging a purchase starts with the amount, defaults the date to today
+        and goes straight back to the list. Each debt shows its balance,
+        percentage cleared and estimated payoff date, with money stored in
+        whole cents. A comparison of highest-interest-first and
+        smallest-balance-first shows what an extra monthly payment saves.
+      facts: [df-2, df-5, df-3, df-4]
     facts:
       - id: df-1
         text: A private, mobile-first web app for South Africa combining debt payoff planning with spending tracking.
@@ -383,23 +360,16 @@ projects:
       file: art/wealthquest.webp
       title: Six Levels
       alt: Six stacked terraces of colour rising to a gold peak, with small bright sparks scattered above it.
+    summary:
+      text: A personal finance app that plays like a role-playing game.
+      facts: [wq-1]
     label:
       text: >-
-        Personal finance turned into a role-playing game. Pay off a debt, hit
-        a savings goal or finish the money quiz and you earn XP, climbing six
-        levels from Novice to Financial Legend. It is a single HTML file that
-        runs offline, with no account and nothing sent anywhere.
-      facts: [wq-1, wq-2, wq-3, wq-4]
-    ladder:
-      feature:
-        text: A gamified, offline personal finance app.
-        facts: [wq-1]
-      benefit:
-        text: Track debts, savings goals and income, and earn XP and achievements as you go.
-        facts: [wq-2, wq-3]
-      benefit_of_benefit:
-        text: Money stops feeling like a chore and starts feeling like a game you are winning.
-        facts: [wq-3]
+        Paying off a debt, reaching a savings goal or finishing the money quiz
+        earns XP, across six levels from Novice to Financial Legend. It is a
+        single HTML file that works offline, with no account and no data
+        leaving the browser.
+      facts: [wq-3, wq-2, wq-1, wq-4]
     facts:
       - id: wq-1
         text: A single-file offline financial management web app built as a gamified role-playing experience.
@@ -421,23 +391,15 @@ projects:
       file: art/gainstracker.webp
       title: Plates
       alt: Round discs of graded size and colour stacked on a horizontal bar, painted with heavy texture.
+    summary:
+      text: A muscle-gain tracker with an AI coach that works in your own language.
+      facts: [gt-4, gt-1, gt-2]
     label:
       text: >-
-        A gym tracker that speaks your language, literally. Log a session in
-        whatever language you think in, tap once to tidy it into English, and
-        read the AI coach's advice translated back. Protein is counted with a
-        tap against a daily target suggested from your own weight.
+        Sessions can be logged in any language and tidied into English with
+        one tap, and the AI coach's advice can be translated back. Protein is
+        counted with taps against a daily target based on your body weight.
       facts: [gt-1, gt-2, gt-3]
-    ladder:
-      feature:
-        text: An installable muscle-gain tracker with an AI coach.
-        facts: [gt-4]
-      benefit:
-        text: Log food and training in seconds, in your own language.
-        facts: [gt-1, gt-3]
-      benefit_of_benefit:
-        text: Train in your home language, with a coach that answers in it.
-        facts: [gt-1, gt-2]
     facts:
       - id: gt-1
         text: Gym sessions can be logged in any language, then tidied into English with one tap.
@@ -457,26 +419,24 @@ projects:
     room: everyday
     title: Gym Website Tracker
     medium: HTML, CSS, JavaScript, Node
+    screenshot:
+      file: shots/gym-tracker.jpg
+      device: desktop
+      width: 1440
+      height: 900
+      alt: The tracker's freestyle screen, with exercises grouped into chest, back, legs, shoulders, arms and cardio, each a button to log it.
     artwork:
       file: art/gym-tracker.webp
       title: Less Typing
       alt: A short rhythm of bold vertical bars, evenly spaced like reps, fading from dark to light.
+    summary:
+      text: My first workout tracker, built to need as little typing as possible.
+      facts: [gym-1]
     label:
       text: >-
-        The first version of an idea that keeps coming back: a gym tracker
-        that asks for as little typing as possible, so the time goes on the
-        training. The raw data stays yours to use however you like.
+        The tracker keeps input to a minimum so a session is logged quickly,
+        and the raw data can be taken out and used elsewhere.
       facts: [gym-1, gym-2]
-    ladder:
-      feature:
-        text: A browser-based workout tracker.
-        facts: [gym-1]
-      benefit:
-        text: Minimal input, so sessions are logged quickly and the raw data is there if you want it.
-        facts: [gym-1, gym-2]
-      benefit_of_benefit:
-        text: More time under the bar, less time on the phone.
-        facts: [gym-1]
     facts:
       - id: gym-1
         text: Designed to need minimal input so the user spends more time exercising and less time entering data.
@@ -494,23 +454,15 @@ projects:
       file: art/clinical-data.webp
       title: Beyond Placebo
       alt: A loose field of small painted dots in two colours, with one confident curve drawn through them.
+    summary:
+      text: A machine learning study of what predicts a treatment response in clinical trial data.
+      facts: [cd-1, cd-2]
     label:
       text: >-
-        What makes a patient respond in a clinical trial? This study trains a
-        machine learning model on public trial data from Kaggle to look past
-        drug versus placebo and into the variables underneath. The analysis
-        runs in Microsoft Fabric.
+        A model trained on public clinical trial data from Kaggle, looking at
+        which variables relate to a patient responding to treatment, beyond
+        the drug and placebo split. The analysis ran in Microsoft Fabric.
       facts: [cd-1, cd-2, cd-3]
-    ladder:
-      feature:
-        text: A machine learning exploration of clinical trial data.
-        facts: [cd-1]
-      benefit:
-        text: Shows how several variables together relate to a treatment response.
-        facts: [cd-1, cd-2]
-      benefit_of_benefit:
-        text: Look at a trial the way a data scientist would, not only the way a lab does.
-        facts: [cd-2, cd-3]
     facts:
       - id: cd-1
         text: A machine learning model trained on Kaggle data to explore which variables contribute to an event in clinical trials.
@@ -526,27 +478,25 @@ projects:
     room: data
     title: Eskom and Inflation
     medium: Excel, Python, Pandas, Seaborn
+    screenshot:
+      file: shots/eskom-inflation.png
+      device: chart
+      width: 432
+      height: 288
+      alt: A line chart of minimum and maximum load shedding outages against the consumer price index from 2019 to 2023, on two y-axes.
     artwork:
       file: art/eskom-inflation.webp
       title: Outage and Index
       alt: A grid of small squares, some glowing amber and some dark, crossed by a thin rising line.
+    summary:
+      text: An analysis of whether load shedding shows up in inflation.
+      facts: [ek-1]
     label:
       text: >-
-        Does load shedding show up in what things cost? This analysis sets
-        Eskom outage data beside inflation figures, using Excel and Python,
-        plots outages against CPI, and writes the findings up in a short
-        report. It is still a work in progress.
+        Eskom outage figures set beside consumer price index data and plotted
+        together on two axes in Python, with a written report. It is still a
+        work in progress.
       facts: [ek-1, ek-2, ek-3]
-    ladder:
-      feature:
-        text: A data analysis of Eskom load shedding and inflation.
-        facts: [ek-1]
-      benefit:
-        text: Puts outage figures and CPI on the same chart so the relationship can be examined.
-        facts: [ek-2]
-      benefit_of_benefit:
-        text: Ask a question every South African has wondered about, and test it with data.
-        facts: [ek-1, ek-3]
     facts:
       - id: ek-1
         text: An analysis of Eskom load shedding alongside economic and inflation data, still a work in progress.

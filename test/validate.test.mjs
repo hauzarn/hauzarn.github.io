@@ -16,8 +16,27 @@ test('the real manifest passes', async () => {
 
 test('a claim with no facts is refused', async () => {
   const m = await load();
-  m.projects[0].ladder.benefit.facts = [];
-  assert.match(validate(m).join('\n'), /benefit makes a claim with no facts/);
+  m.projects[0].summary.facts = [];
+  assert.match(validate(m).join('\n'), /summary makes a claim with no facts/);
+});
+
+test('missing screenshot files are refused', async () => {
+  const m = await load();
+  const p = m.projects.find((x) => x.screenshot);
+  p.screenshot.file = 'shots/not-there.jpg';
+  const out = validate(m, { root: ROOT }).join('\n');
+  assert.match(out, /screenshot file shots\/not-there\.jpg not found/);
+  assert.match(out, /screenshot file shots\/not-there-small\.jpg not found/);
+});
+
+test('a screenshot needs a known device and real alt text', async () => {
+  const m = await load();
+  const p = m.projects.find((x) => x.screenshot);
+  p.screenshot.device = 'tablet';
+  p.screenshot.alt = 'Screen';
+  const out = validate(m).join('\n');
+  assert.match(out, /screenshot\.device must be desktop, phone or chart/);
+  assert.match(out, /screenshot\.alt is missing or too short/);
 });
 
 test('a claim citing a missing fact is refused', async () => {

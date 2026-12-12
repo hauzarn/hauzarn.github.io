@@ -1,8 +1,11 @@
 // Checks the manifest before anything is built. Returns a list of problems;
-// an empty list means the gallery is safe to hang.
+// an empty list means the site is safe to build.
 
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+
+// A .jpg screenshot has a half-width copy beside it: shots/x.jpg -> shots/x-small.jpg.
+export const smallShot = (file) => file.replace(/\.jpg$/, '-small.jpg');
 
 const DASHES = new RegExp("[\\u2013\\u2014]");
 
@@ -43,6 +46,19 @@ export function validate(manifest, { root, repos = {} } = {}) {
       for (const f of [art.file, small]) if (!existsSync(path.join(root, f))) fail(`${at}: artwork file ${f} not found`);
     }
 
+    const shot = p.screenshot;
+    if (shot) {
+      if (!shot.file) fail(`${at}: screenshot has no file`);
+      if (!['desktop', 'phone', 'chart'].includes(shot.device)) fail(`${at}: screenshot.device must be desktop, phone or chart`);
+      if (!(shot.width > 0 && shot.height > 0)) fail(`${at}: screenshot needs its width and height in pixels`);
+      if (!shot.alt || shot.alt.length < 20) fail(`${at}: screenshot.alt is missing or too short to describe the picture`);
+      if (shot.file && root) {
+        const files = [shot.file];
+        if (shot.file.endsWith('.jpg')) files.push(smallShot(shot.file));
+        for (const f of files) if (!existsSync(path.join(root, f))) fail(`${at}: screenshot file ${f} not found`);
+      }
+    }
+
     const factIds = new Set();
     for (const f of p.facts || []) {
       if (!f.id || !f.text) fail(`${at}: every fact needs id and text`);
@@ -51,8 +67,7 @@ export function validate(manifest, { root, repos = {} } = {}) {
     }
     if (factIds.size === 0) fail(`${at}: no facts, so nothing can be claimed`);
 
-    const claims = [['label', p.label]];
-    for (const rung of ['feature', 'benefit', 'benefit_of_benefit']) claims.push([`ladder.${rung}`, p.ladder?.[rung]]);
+    const claims = [['summary', p.summary], ['label', p.label]];
     for (const [name, claim] of claims) {
       if (!claim?.text) { fail(`${at}: ${name} has no text`); continue; }
       if (!claim.facts?.length) fail(`${at}: ${name} makes a claim with no facts behind it`);
